@@ -29,7 +29,7 @@ const CATEGORY_COLOR_VARS: Record<string, string> = {
 const ALL_SEASONS_COUNT = 4;
 
 export function FoodCard({ food, seasonInfo, onClick }: FoodCardProps) {
-  const crossSeasonBadges = food.seasons.filter((s) => s !== seasonInfo.id);
+  const seasonBadges = SEASONS.filter((si) => food.seasons.includes(si.id));
   const isAllYear = food.seasons.length === ALL_SEASONS_COUNT;
 
   return (
@@ -98,22 +98,19 @@ export function FoodCard({ food, seasonInfo, onClick }: FoodCardProps) {
               Todo el año
             </span>
           ) : (
-            crossSeasonBadges.map((s) => {
-              const info = SEASONS.find((si) => si.id === s)!;
-              return (
-                <span
-                  key={s}
-                  className="text-[10px] px-1.5 py-0.5 rounded-full border"
-                  style={{
-                    borderColor: info.color,
-                    color: info.color,
-                    backgroundColor: info.bgColor,
-                  }}
-                >
-                  {info.emoji} {info.label}
-                </span>
-              );
-            })
+            seasonBadges.map((info) => (
+              <span
+                key={info.id}
+                className="text-[10px] px-1.5 py-0.5 rounded-full border"
+                style={{
+                  borderColor: info.color,
+                  color: info.color,
+                  backgroundColor: info.bgColor,
+                }}
+              >
+                {info.emoji} {info.label}
+              </span>
+            ))
           )}
         </div>
       </div>

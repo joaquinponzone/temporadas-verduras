@@ -50,9 +50,6 @@ export default function SeasonalFoodApp() {
 
   const handleSeasonChange = useCallback((season: Season) => {
     setActiveSeason(season);
-    setSearchQuery("");
-    setActiveCategories([]);
-    setSortOrder("default");
   }, []);
 
   const itemLabel = filteredFoods.length === 1 ? "alimento" : "alimentos";
@@ -79,7 +76,7 @@ export default function SeasonalFoodApp() {
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 pb-16">
+      <main className="max-w-5xl mx-auto px-4 pb-16">
         {/* Pestañas de estación */}
         <SeasonTabs
           seasons={SEASONS}
@@ -139,7 +136,7 @@ export default function SeasonalFoodApp() {
 
       {/* Footer */}
       <footer className="border-t border-border mt-4">
-        <div className="max-w-4xl mx-auto px-4 py-8 flex flex-col items-center gap-1.5 text-center">
+        <div className="max-w-5xl mx-auto px-4 py-8 flex flex-col items-center gap-1.5 text-center">
           <p className="text-sm text-muted-foreground">
             Guía de alimentos frescos de temporada para el hemisferio sur.
           </p>
